@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>예수전도단 독수리가정상담학교(BEFCS) 안내 화면이 옮겨졌습니다</title>
+<!-- 옛 주소 limjc9-sys.github.io/befcs-media/ 로 들어온 사람을 새 주소로 보내는 화면 (100호 5번 ③, 초안, 2026-12-05).
+     쓰는 때: 저장소를 단체 계정으로 옮긴 뒤, 옛 계정(limjc9-sys)에 같은 이름의 저장소 befcs-media를 새로 만들고
+     이 폴더의 index.html과 404.html 두 파일을 올려 Pages(gh-pages 또는 main 루트)로 공개한다. 설명은 README.md.
+     바꿀 값은 아래 NEW_BASE 한 곳뿐이다(새 계정 이름이 befcs가 아니면 고침). 주소 뒤의 ?from=… 값과 # 뒤 값은 그대로 붙여 보낸다. -->
+<noscript><meta http-equiv="refresh" content="0; url=https://befcs.github.io/befcs-media/"></noscript>
+<style>
+  body{font-family:"Pretendard","Malgun Gothic",sans-serif;background:#f7f5f1;color:#1f2a44;margin:0;display:flex;min-height:100vh;align-items:center;justify-content:center;text-align:center}
+  main{padding:24px;max-width:420px}
+  a{color:#1d5c7c;font-weight:700;word-break:break-all}
+</style>
+</head>
+<body>
+<main>
+  <p>학교 안내 화면의 주소가 바뀌었습니다.<br>잠시 뒤 새 주소로 이동합니다.</p>
+  <p><a id="go" href="https://befcs.github.io/befcs-media/">새 주소로 바로 가기</a></p>
+</main>
+<script>
+// 새 주소의 바탕(끝에 / 포함). 새 계정 이름이 다르면 이 줄만 고친다.
+var NEW_BASE = 'https://befcs.github.io/befcs-media/';
+// 옛 주소의 바탕 경로(저장소 이름). 이 아래의 어떤 경로든 같은 경로로 보낸다.
+var OLD_PATH = '/befcs-media/';
+
+// 옛 주소(경로·?뒤·#뒤)를 새 주소로 바꾼다. 시험하려고 함수로 뺐다.
+function buildTarget(pathname, search, hash) {
+  var rest = '';
+  if (pathname.indexOf(OLD_PATH) === 0) rest = pathname.slice(OLD_PATH.length);
+  if (rest === 'index.html') rest = '';            // 맨 앞 화면은 폴더 주소로 보냄
+  return NEW_BASE + rest + (search || '') + (hash || '');
+}
+
+if (typeof module !== 'undefined' && module.exports) {
+  module.exports = { buildTarget: buildTarget, NEW_BASE: NEW_BASE, OLD_PATH: OLD_PATH };
+} else {
+  var target = buildTarget(location.pathname, location.search, location.hash);
+  document.getElementById('go').href = target;
+  location.replace(target);
+}
+</script>
+</body>
+</html>
